@@ -10,21 +10,17 @@
  */
 class Solution {
     public ListNode reverseList(ListNode head) {
-        // use 2 pointers to help update list
+        // need to pointers to reverse two nodes
+        // need a temp pointer to remember the remaining list
         ListNode prev = null;
         ListNode curr = head;
-        // check if we've handled all the nodes
         while(curr != null){
-            // handle current node
-            // save the remaining first in case it's lost
             ListNode temp = curr.next;
-            // reverse
-            curr.next = prev;
-            // move pointers
+            curr.next = prev; // reverse
             prev = curr;
-            curr = temp; // 1. curr should point to the remaining list
+            curr = temp;
         }
-        return prev; //1. now curr == null, prev is the link that's already handled
+        return prev;
         
     }
 }

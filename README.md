@@ -122,6 +122,7 @@
 | [0131-palindrome-partitioning](https://github.com/wulin-no2/Leetcode_journey/tree/master/0131-palindrome-partitioning) |
 | [0139-word-break](https://github.com/wulin-no2/Leetcode_journey/tree/master/0139-word-break) |
 | [0242-valid-anagram](https://github.com/wulin-no2/Leetcode_journey/tree/master/0242-valid-anagram) |
+| [0344-reverse-string](https://github.com/wulin-no2/Leetcode_journey/tree/master/0344-reverse-string) |
 | [0424-longest-repeating-character-replacement](https://github.com/wulin-no2/Leetcode_journey/tree/master/0424-longest-repeating-character-replacement) |
 | [0567-permutation-in-string](https://github.com/wulin-no2/Leetcode_journey/tree/master/0567-permutation-in-string) |
 | [0647-palindromic-substrings](https://github.com/wulin-no2/Leetcode_journey/tree/master/0647-palindromic-substrings) |
@@ -185,6 +186,7 @@
 | [0143-reorder-list](https://github.com/wulin-no2/Leetcode_journey/tree/master/0143-reorder-list) |
 | [0167-two-sum-ii-input-array-is-sorted](https://github.com/wulin-no2/Leetcode_journey/tree/master/0167-two-sum-ii-input-array-is-sorted) |
 | [0287-find-the-duplicate-number](https://github.com/wulin-no2/Leetcode_journey/tree/master/0287-find-the-duplicate-number) |
+| [0344-reverse-string](https://github.com/wulin-no2/Leetcode_journey/tree/master/0344-reverse-string) |
 | [0567-permutation-in-string](https://github.com/wulin-no2/Leetcode_journey/tree/master/0567-permutation-in-string) |
 | [0647-palindromic-substrings](https://github.com/wulin-no2/Leetcode_journey/tree/master/0647-palindromic-substrings) |
 | [0768-partition-labels](https://github.com/wulin-no2/Leetcode_journey/tree/master/0768-partition-labels) |

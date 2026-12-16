@@ -1,84 +1,80 @@
 class LRUCache {
-    int capacity;
-    Node tail;
-    Node head;
-    Map<Integer, Node> map = new HashMap<>();
-    // 1. in order to  get a value by a key in O(1),  we need a map
-    // 2. in order to add and remove at any place in O(1), and keep an order, we need a linkedlist
-    // 3. we need a double linkedlist so that we can find the prev and point to the next
-    // 4. in the map, we put<key, <Node>> in it
-    // 5. in Node, we put prev, next, key, value in it so that when we delete the node from map, we can find it by key
-
-    public LRUCache(int capacity) {
-        this.capacity = capacity;
-        tail = new Node();
-        head = new Node();
-        head.next = tail;
-        tail.prev = head; // we put the latest updated before tail
-    }
-    
-    public int get(int key) {
-        if(!map.containsKey(key)) return -1;
-        //1. get value by key in map
-        Node curr = map.get(key);
-        //2. remove the last one, add the latest one
-        removeNode(curr);
-        addToLast(curr);
-        return curr.value;
-    }
-    
-    public void put(int key, int value) {
-        if(map.containsKey(key)){
-            Node curr = map.get(key);
-            removeNode(curr);
-            curr.value = value;
-            addToLast(curr);
-        } else if(map.size() < this.capacity){
-            Node temp = new Node(key, value);
-            addToLast(temp);
-        } else{
-            removeNode(head.next);
-            Node temp = new Node(key, value);
-            addToLast(temp);
-        }
-    }
-    
-    private void removeNode(Node node){
-        // remove from list
-        Node temp = node.next;
-        node.prev.next = temp;
-        temp.prev = node.prev;
-        // remove from map
-        map.remove(node.key);
-    }
-
-    private void addToLast(Node node){
-        //add to list
-        tail.prev.next = node;
-        node.prev = tail.prev;
-        node.next = tail;
-        tail.prev = node;
-        //add to map
-        map.put(node.key, node);
-    }
+    // key value pairs with a fixed size - map
+    // get put is O(1) in map
+    // but we have to maintain an order for these key value pairs
+    // what else is O(1) to update? LinkedList
+    // when we get, we put the node to the begining of the list
+    // when we put, 
+    //     1) if it exists: we delete the old node, and put it at the begining of the list
+    //     2) if it doesn't exist && the number is not too big, we put it at the begining of the list
+    //     3) if it doesn't exist,  if the number of keys is too big, we delete the last node, and put it at the begining of the list
+    // how to manipulate end and start, use double linkedList
+    // put key, value pair in each node
     class Node {
         int key;
         int value;
-        Node prev;
         Node next;
-        public Node(){
-
-        }
+        Node prev;
         public Node(int key, int value){
             this.key = key;
             this.value = value;
         }
-        public Node(int key, int value, Node prev, Node next){
-            this.key = key;
-            this.value = value;
-            this.prev = prev;
-            this.next = next;
+    }
+    Map<Integer, Node> map = new HashMap<>();
+    Node head = new Node(0, 0);
+    Node tail = new Node(0, 0);
+    int capacity;
+    public LRUCache(int capacity) {
+        this. capacity = capacity;
+        head.next = tail;
+        tail.prev = head;
+    }
+    
+    public int get(int key) {
+        // exist, get node by key;
+        if(map.containsKey(key)){
+            Node node = map.get(key);
+            // put node to the beginning - delete the node
+            delete(key, node.value);
+            // put node to the beginning - to the beginning
+            addFirst(key, node.value);
+            return node.value;
         }
+        // not exist
+        return -1;
+    }
+    
+    public void put(int key, int value) {
+    // when we put, 
+    //     1) if it exists: we delete the old node, and put it at the begining of the list
+    //     2) if it doesn't exist && the number is not too big, we put it at the begining of the list
+    //     3) if it doesn't exist,  if the number of keys is too big, we delete the last node, and put it at the begining of the list
+        if(map.containsKey(key)){
+            delete(key, value);
+            addFirst(key, value);
+        } else{
+            if(map.size() >= capacity){
+                delete(tail.prev.key, tail.prev.value);
+            }
+            addFirst(key, value);
+        }
+    }
+ 
+    public void addFirst(int key, int value){
+        // add to list
+        Node node = new Node(key, value);
+        node.next = head.next;
+        node.prev = head;
+        head.next.prev = node;
+        head.next = node;
+        map.put(key, node);
+    }
+    public void delete(int key, int value){
+        Node node = map.get(key);
+        // delete from list
+        node.prev.next = node.next;
+        node.next.prev = node.prev;
+        map.remove(key);
     }
 }
 

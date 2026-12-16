@@ -1,19 +1,37 @@
 class Solution {
     public List<List<String>> groupAnagrams(String[] strs) {
+        // encode every string
+        // put them in a map: code, list<string>
+        // turn these map values in to res list
+        List<List<String>> res = new ArrayList<>();
         Map<String, List<String>> map = new HashMap<>();
         for(String str: strs){
-            // encode
-            char[] chars = str.toCharArray();
-            Arrays.sort(chars);
-            String code = new String(chars);
-            // if the code is not in the map keySet, put the code in the map keySet, create an arrayList and add str to the arrayList;
-            if(!map.containsKey(code)){
-                map.put(code, new ArrayList<String>());
+            // 1. encode it into a string
+            int[] arr = new int[26];
+            for(char c: str.toCharArray()){
+                arr[c - 'a']++;
             }
-            // if the code is in the map keySet, put str in the arrayList;
-            map.get(code).add(str);
+            // 1.2 turn arr into a string code
+            StringBuilder code = new StringBuilder();
+            for(int i = 0; i < arr.length; i++){
+                if(arr[i] != 0){
+                    code.append((char)(i + 'a')).append(arr[i]);
+                }
+            }
+            // 2. check if the code in the map, if it is, add to the list; otherwise, create key value pair;
+            if(map.containsKey(code.toString())){
+                map.get(code.toString()).add(str);
+            } else{
+                List<String> list = new ArrayList<>();
+                list.add(str);
+                map.put(code.toString(), list);
+            }
         }
-        // res list from map.values
-        return new ArrayList<>(map.values());
+        // return res from values;
+        for(List<String> value: map.values()){
+            res.add(value);
+        }
+        return res;
+
     }
 }

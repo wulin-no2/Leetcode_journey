@@ -15,10 +15,13 @@
  */
 class Solution {
     public int maxDepth(TreeNode root) {
-        // depth is the same as height
-        // pre order
-        // node first
+        // height(left, right) + 1;
+        return height(root);
+    }
+    public int height(TreeNode root) {
         if(root == null) return 0;
-        return Math.max(maxDepth(root.left), maxDepth(root.right)) + 1;
+        int leftHeight = height(root.left);
+        int rightHeight = height(root.right);
+        return Math.max(leftHeight, rightHeight) + 1;
     }
 }

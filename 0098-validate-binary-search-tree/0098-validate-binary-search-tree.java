@@ -14,15 +14,17 @@
  * }
  */
 class Solution {
-    // For bst, every node.val is limited by it's all ancestors
-    // the limits spread from top to down
     public boolean isValidBST(TreeNode root) {
-        return isValidateTree(root, Long.MIN_VALUE, Long.MAX_VALUE);
+        // if we go down this tree
+        // the parent gives it's left kid and right kid a limit
+        // make sure every kid meets the limit from its ancester
+        return isValid(root, Long.MAX_VALUE, Long.MIN_VALUE);
     }
-    public boolean isValidateTree(TreeNode root, long min, long max){
-        if(root == null) return true;
-        // top to down, pre order
-        if(root.val <= min || root.val >= max) return false;
-        return isValidateTree(root.left, min, root.val) && isValidateTree(root.right, root.val, max);
+    public boolean isValid(TreeNode node, long upper, long lower){
+        if(node == null) return true;
+        if(node.val >= upper || node.val <= lower) return false;
+        boolean left = isValid(node.left, node.val, lower);
+        boolean right = isValid(node.right, upper, node.val);
+        return left && right;
     }
 }

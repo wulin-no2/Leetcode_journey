@@ -1,26 +1,28 @@
 class MinStack {
-    // there should be a stack to implement the basic methods
-    // but we also need to remember the min of stack no matter what state we're in 
-    // so use another stack to track the min
-    Deque<Integer> stack = new ArrayDeque();
-    Deque<Integer> minStack = new ArrayDeque();
+    // normal stack with an extra method to get min in O(1)
+    // keep tracking the min of the stack
+    // use 2 stack
+    // a normal one. and another to track min_until_now
+    Deque<Integer> stack = new ArrayDeque<>();
+    Deque<Integer> minStack = new ArrayDeque<>();
     public MinStack() {
+        
     }
     
-    public void push(int val) {
-        if(minStack.isEmpty() || val <= minStack.peek()) minStack.push(val);
-        stack.push(val);
+    public void push(int value) {
+        // push
+        stack.push(value);
+        if(minStack.isEmpty()) minStack.push(value);
+        else minStack.push(Math.min(value, minStack.peek()));
     }
     
     public void pop() {
-        int i = stack.pop();
-        if(i == minStack.peek()) minStack.pop();
-        
+        stack.pop();
+        minStack.pop();
     }
     
     public int top() {
         return stack.peek();
-        
     }
     
     public int getMin() {
@@ -32,7 +34,7 @@ class MinStack {
 /**
  * Your MinStack object will be instantiated and called as such:
  * MinStack obj = new MinStack();
- * obj.push(val);
+ * obj.push(value);
  * obj.pop();
  * int param_3 = obj.top();
  * int param_4 = obj.getMin();

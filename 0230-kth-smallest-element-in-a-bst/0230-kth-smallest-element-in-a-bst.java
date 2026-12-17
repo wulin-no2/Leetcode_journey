@@ -14,19 +14,16 @@
  * }
  */
 class Solution {
-    // for bst, inorder traverse, we get list from smallest to biggest
+    List<Integer> list = new ArrayList<>();
     public int kthSmallest(TreeNode root, int k) {
-        List<Integer> list = new ArrayList<>();
-        inorder(root, list);
+        // bst, if we do dfs inOrder, we got a non-decending int array
+        dfs(root);
         return list.get(k - 1);
     }
-    public void inorder(TreeNode root, List<Integer> list){
+    public void dfs(TreeNode root){
         if(root == null) return;
-        // left
-        inorder(root.left, list);
-        // node
+        if(root.left != null) dfs(root.left);
         list.add(root.val);
-        // right
-        inorder(root.right, list);
+        if(root.right != null)dfs(root.right);
     }
 }

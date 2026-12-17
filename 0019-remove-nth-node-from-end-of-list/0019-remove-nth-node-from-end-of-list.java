@@ -10,14 +10,15 @@
  */
 class Solution {
     public ListNode removeNthFromEnd(ListNode head, int n) {
-        // use 2 pointers to find the nth one - 1
-        // fast move n + 1 steps first so slow is the right one we want
-        // we need a dummyHead in case we want to move the first one
-        ListNode dummyHead = new ListNode(0);
+        // we need to find the prev one 
+        // fast slow approach
+        // we might remove head, so use dummyHead
+        ListNode dummyHead = new ListNode();
         dummyHead.next = head;
         ListNode fast = dummyHead;
         ListNode slow = dummyHead;
-        while(fast != null && n >= 0){
+        // fast move n + 1, then slow is the prev one
+        while( n >= 0 ){
             fast = fast.next;
             n--;
         }
@@ -25,8 +26,7 @@ class Solution {
             fast = fast.next;
             slow = slow.next;
         }
-        ListNode temp = slow.next.next;
-        slow.next = temp;
+        slow.next = slow.next.next;
         return dummyHead.next;
     }
 }

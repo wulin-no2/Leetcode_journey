@@ -10,30 +10,24 @@
 
 class Solution {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        // similar to binary search
-        // if parent.val < smaller.val go to right
-        // if parent.val > bigger.val go to left
-        // otherwise return parent node
-        TreeNode curr = root;
-        TreeNode smaller = null;
-        TreeNode bigger = null;
-        if(p.val >= q.val) {
-            smaller = q;
-            bigger = p;
-        } else {
-            smaller = p;
-            bigger = q;
+        // go down
+        // if val >= small.val && val <= big.val then return node;
+        if(root == null) return root;
+        int small = Integer.MIN_VALUE;
+        int big = Integer.MAX_VALUE;
+        if(p.val <= q.val){
+            small = p.val;
+            big = q.val;
+        } else{
+            small = q.val;
+            big = p.val;
         }
-        while(curr != null){
-            if(curr.val < smaller.val){
-                curr = curr.right;
-            } else if(curr.val > bigger.val){
-                curr = curr.left;
-            } else {
-                return curr;
-            }
-        }
-        return null;
-        
+        return preOrder(root, small, big);
+    }
+    public TreeNode preOrder(TreeNode root, int small, int big){
+        if(root == null) return root;
+        if(root.val >= small && root.val <= big) return root;
+        TreeNode left = preOrder(root.left, small, big); if(left != null) return left;
+        TreeNode right = preOrder(root.right, small, big); return right;
     }
 }

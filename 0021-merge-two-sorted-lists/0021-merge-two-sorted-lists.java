@@ -10,25 +10,27 @@
  */
 class Solution {
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
-        // use p1 p2 to move our path
-        // if p1.value <= p2.value, add p1 and move p1; the same for p2
-        // when p1 or p2 is null, add the other one at the end of the list
-        // return the head.next;
-        ListNode head = new ListNode(0);
-        ListNode curr = head;
-        while(list1 != null && list2 != null){
-            if(list1.val <= list2.val){
-                curr.next = list1;
-                curr = list1;
-                list1 = list1.next;
-            } else {
-                curr.next = list2;
-                curr = list2;
-                list2 = list2.next;
+        ListNode dummyHead = new ListNode();
+        ListNode p1 = list1;
+        ListNode p2 = list2;
+        ListNode p = dummyHead;
+        while(p1 != null && p2 != null){
+            if(p1.val <= p2.val){
+                p.next = p1;
+                p1 = p1.next;
+                p = p.next;
+            } else{
+                p.next = p2;
+                p2 = p2.next;
+                p = p.next;
             }
         }
-        if(list1 != null) curr.next = list1;
-        if(list2 != null) curr.next = list2;
-        return head.next;
+        if(p1 != null){
+            p.next = p1;
+        }
+        if(p2 != null){
+            p.next = p2;
+        }
+        return dummyHead.next;
     }
 }

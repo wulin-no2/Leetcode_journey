@@ -1,20 +1,18 @@
 class Solution {
     public int maxArea(int[] height) {
-        // we can try go inward from two ends 
-        // now we have a start
-        // then we move the shorter one if we find a better solution
-        // remember the amount
-        int p1 = 0;
-        int p2 = height.length - 1;
-        int res = (p2 - p1) * Math.min(height[p1], height[p2]);
-        while(p1 < p2){
-            while((p1 < p2) && (height[p1] < height[p2])){
-                p1++;
-                res = Math.max(res, (p2 - p1) * Math.min(height[p1], height[p2]));
-            }
-            while((p1 < p2) && (height[p1] >= height[p2])){
-                p2--;
-                res = Math.max(res, (p2 - p1) * Math.min(height[p1], height[p2]));
+        // two pointers
+        int len = height.length;
+        int left = 0;
+        int right = len - 1;
+        int res = 0;
+        while(left < right){
+            int area = (right - left) * Math.min(height[left], height[right]);
+            res = Math.max(res, area);
+            // we move the short one to a longer one
+            if (height[left] <= height[right]) {
+                left++;
+            } else {
+                right--;
             }
         }
         return res;

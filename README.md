@@ -472,4 +472,8 @@
 |  |
 | ------- |
 | [0133-clone-graph](https://github.com/wulin-no2/Leetcode_journey/tree/master/0133-clone-graph) |
+## Quicksort
+|  |
+| ------- |
+| [0056-merge-intervals](https://github.com/wulin-no2/Leetcode_journey/tree/master/0056-merge-intervals) |
 <!---LeetCode Topics End-->

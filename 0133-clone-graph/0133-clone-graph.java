@@ -19,24 +19,22 @@ class Node {
 */
 
 class Solution {
-    private Map<Node, Node> map = new HashMap<>();
     public Node cloneGraph(Node node) {
-        if(node==null) return null;
-        return dfs(node);
+        // use a Map<Node> to put in all the cloned node so we won't copy more
+        Map<Node, Node> map = new HashMap<>();
+        return dfs(node, map);
     }
-    private Node dfs(Node node){
-        if(map.containsKey(node)) return map.get(node);
-
-        // clone 
-        Node clone = new Node(node.val);
-        map.put(node, clone);
-
-        // neighbors
-        for(Node neighbor: node.neighbors){
-            clone.neighbors.add(dfs(neighbor));
+    public Node dfs(Node node, Map<Node, Node> map){
+        if(node == null) return null;
+        if (map.containsKey(node)) {
+            return map.get(node);
         }
-
-        return clone;
-
+        Node newNode = new Node(node.val);
+        // Save before visiting neighbors
+        map.put(node, newNode);
+        for(Node neighbor: node.neighbors){
+            newNode.neighbors.add(dfs(neighbor, map));
+        }
+        return newNode;
     }
 }

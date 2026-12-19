@@ -15,16 +15,14 @@
  */
 class Solution {
     public boolean isValidBST(TreeNode root) {
-        // if we go down this tree
-        // the parent gives it's left kid and right kid a limit
-        // make sure every kid meets the limit from its ancester
-        return isValid(root, Long.MAX_VALUE, Long.MIN_VALUE);
+        // go down and see if every node meets the limit
+        return isValid(root, Long.MIN_VALUE, Long.MAX_VALUE);
     }
-    public boolean isValid(TreeNode node, long upper, long lower){
-        if(node == null) return true;
-        if(node.val >= upper || node.val <= lower) return false;
-        boolean left = isValid(node.left, node.val, lower);
-        boolean right = isValid(node.right, upper, node.val);
+    public boolean isValid(TreeNode root, long min, long max){
+        if(root == null) return true;
+        if(root.val >= max || root.val <= min) return false;
+        boolean left = isValid(root.left, min, root.val);
+        boolean right = isValid(root.right, root.val, max);
         return left && right;
     }
 }

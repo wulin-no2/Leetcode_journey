@@ -15,23 +15,19 @@
  */
 class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
-        // we use BFS, level by level
-        // a queue to store all the node in one level
         List<List<Integer>> res = new ArrayList<>();
         if(root == null) return res;
         Queue<TreeNode> queue = new ArrayDeque<>();
         queue.offer(root);
         while(!queue.isEmpty()){
             int size = queue.size();
-            List<Integer> list = new ArrayList<>();
+            List<Integer> list = new ArrayList<>(); 
             while(size > 0){
                 TreeNode temp = queue.poll();
-                list.add(temp.val);
-                // left 
-                if(temp.left != null) queue.offer(temp.left);
-                // right
-                if(temp.right != null) queue.offer(temp.right);
                 size--;
+                list.add(temp.val);
+                if(temp.left != null) queue.offer(temp.left);
+                if(temp.right != null) queue.offer(temp.right);
             }
             res.add(list);
         }

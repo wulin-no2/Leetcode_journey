@@ -10,19 +10,17 @@
 
 class Solution {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        // find the first node that meets this limit[small, big]
-        if(root == null) return null;
+        // for bst if we do inorder ,we got a increasing array, but here we're not using inorder
+        // node.val <= big && node.val >= small
         int small = Math.min(p.val, q.val);
         int big = Math.max(p.val, q.val);
-        return preOrder(root, small, big);
+        TreeNode node = searchNode(root, small, big);
+        return node;
     }
-    public TreeNode preOrder(TreeNode root, int small, int big){
-        if(root == null) return root;
-        if(root.val > big) return preOrder(root.left, small, big);
-        if(root.val < small) return preOrder(root.right, small, big);
+    public TreeNode searchNode(TreeNode root, int small, int big){
+        if(root == null) return null;
+        if(root.val > big) return searchNode(root.left, small, big);
+        if(root.val < small) return searchNode(root.right, small, big);
         return root;
-
-
-
     }
 }

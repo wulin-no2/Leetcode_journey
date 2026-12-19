@@ -14,6 +14,7 @@ class Solution {
         if(target < 0) return;
         for(int i = startIndex; i < candidates.length; i++){
             if(i != startIndex && candidates[i] == candidates[i - 1]) continue;
+            if(candidates[i] > target) break;
             path.add(candidates[i]);
             target = target - candidates[i];
             backtracking(candidates, target, res, path, i + 1);

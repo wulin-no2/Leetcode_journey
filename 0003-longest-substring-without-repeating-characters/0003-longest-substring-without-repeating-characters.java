@@ -1,23 +1,21 @@
 class Solution {
     public int lengthOfLongestSubstring(String s) {
-        // use sliding window
-        // 2 pointers, one left, one right
-        // move p2, if there's repeating char, move left until no repeating
-        // keep track of the length;
+        // sliding window
+        // use set to record what we have in the substring
+        Set<Character> set = new HashSet<>();
         int res = 0;
         int left = 0;
-        // use set to track the character
-        Set<Character> set = new HashSet<>();
-
-        for(int right = 0 ; right < s.length() ; right++){
-            char c = s.charAt(right);
-            while(set.contains(c) && left < right){
+        for(int right = 0; right < s.length(); right++){
+            // if contains, remove left until not, remove from set, then add it at last and update res
+            while(set.contains(s.charAt(right))){
                 set.remove(s.charAt(left));
                 left++;
             }
-            set.add(c);
-            res = Math.max(res, set.size());
+            // if not contains, add it at last, update res
+            set.add(s.charAt(right));
+            res = Math.max(res, right - left + 1);
         }
         return res;
+        
     }
 }

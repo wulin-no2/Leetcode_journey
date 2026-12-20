@@ -1,29 +1,26 @@
 class Solution {
     public boolean checkInclusion(String s1, String s2) {
-        // cause they only consist of letters, we can compare them with Arrays.equals(), O(1)
-        if(s1.length() > s2.length()) return false;
-        // we encode them into char array
-        int[] code = new int[26];
-        int[] windowCode = new int[26];
-        for(char c: s1.toCharArray()){
-            code[c - 'a']++;
+        if(s2.length() < s1.length()) return false;
+        // encode s1 
+        // use sliding window to compare sustring in s2
+        int len = s1.length();
+        int[] arr1 = new int[26];
+        int[] arr2 = new int[26];
+        // calculate how many matches they have at first
+        for(int i = 0; i < len ; i++){
+            arr1[s1.charAt(i) - 'a']++;
+            arr2[s2.charAt(i) - 'a']++;
         }
-        for(char c: s2.substring(0, s1.length()).toCharArray()){
-            windowCode[c - 'a']++;
-        }
-        if(Arrays.equals(code, windowCode)) return true;
-        // move window
-        int left = 1;
-        for(int right = s1.length(); right < s2.length() ; right++){
-            // get windowCode
-            windowCode[s2.charAt(right) - 'a']++;
-            windowCode[s2.charAt(left - 1) - 'a']--;
-            // compare with code
-            if(Arrays.equals(code, windowCode)) return true;
-            left++;
+        if(Arrays.equals(arr1, arr2)) return true;
+        for(int right = len; right < s2.length() ; right++){
+            int left = right - len;
+            arr2[s2.charAt(right) - 'a']++;
+            arr2[s2.charAt(left) - 'a']--;
+            if(Arrays.equals(arr1, arr2)) return true;
         }
         return false;
-
+        
         
     }
+
 }

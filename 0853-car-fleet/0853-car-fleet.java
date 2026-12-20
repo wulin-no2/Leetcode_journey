@@ -1,25 +1,27 @@
 class Solution {
     public int carFleet(int target, int[] position, int[] speed) {
-        // if the later car uses shorter time to arrive target, then they become a fleet
-        // We sort cars based on their positions and walk through them from the nearest car to target
-        int n = speed.length;
-        int[][] cars = new int[n][2];
-        for(int i = 0; i < n; i++){
-            cars[i][0] = position[i];
-            cars[i][1] = speed[i];
+        // we want to start to calculate from the furtherest car
+        // also, we need to know how long it takes to arrive so we can see if they can become a fleet
+        // make a int[][] position, time array sorted by position
+        double[] time = new double[position.length];
+        double[][] cars = new double[position.length][2];
+        for(int i = 0 ; i < position.length ; i++){
+            time[i] = (double)(target - position[i]) / speed[i];
+            cars[i][0] = position[i]; 
+            cars[i][1] = time[i]; 
         }
-        Arrays.sort(cars, (a, b)->Integer.compare(b[0], a[0])); // position big to small
+        Arrays.sort(cars, (a,b) -> Double.compare(b[0], a[0])); // it should sort from target to back
+        // if back car time is smaller than front car time, they become a fleet
         int res = 0;
-        double shortTime = 0;
-        for(int[] car: cars){
-            double time = (double)(target - car[0]) / car[1];
-            if(time > shortTime){
-                // new fleet
+        double currTime = cars[0][1];
+        for(int i = 0 ; i < position.length - 1; i++){
+            if(cars[i + 1][1] <= currTime){ // merge
+                // currTime = cars[i + 1][1]; // we don't change currTime if merged
+            } else{ // fleet + 1
                 res++;
-                shortTime = time;
+                currTime = cars[i + 1][1];
             }
         }
-        return res;
-        
+        return res + 1;
     }
 }
